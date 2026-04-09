@@ -1,0 +1,190 @@
+@import "tailwindcss";
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0d1321;
+  --bg-panel: #111827;
+  --bg-card: #161d2e;
+  --bg-hover: #1e2a3a;
+  --accent-cyan: #00d4ff;
+  --accent-green: #00ff88;
+  --accent-red: #ff3b5c;
+  --accent-amber: #ffb300;
+  --border-dim: #1e2d40;
+  --border-bright: #2a4060;
+  --text-primary: #e8f4ff;
+  --text-secondary: #7a9bbf;
+  --text-muted: #3d5470;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Exo 2', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* Camera feed shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes grid-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.camera-tile-enter {
+  animation: grid-fade-in 0.3s ease forwards;
+}
+
+.status-blink {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-green);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+/* Scanline overlay on camera */
+.scanline-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.camera-noise {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Glowing border on active camera */
+.camera-active {
+  box-shadow: 0 0 0 2px var(--accent-cyan), 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.camera-status-online {
+  box-shadow: 0 0 0 1px var(--accent-green);
+}
+
+.camera-status-offline {
+  box-shadow: 0 0 0 1px var(--accent-red);
+}
+
+/* Sidebar button hover */
+.sidebar-btn {
+  transition: all 0.15s ease;
+  border-left: 2px solid transparent;
+}
+.sidebar-btn:hover {
+  border-left-color: var(--accent-cyan);
+  background: var(--bg-hover);
+}
+
+/* Timestamp font */
+.font-mono-display {
+  font-family: var(--font-mono);
+}
+
+/* Panel glass effect */
+.glass-panel {
+  background: rgba(13, 19, 33, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dim);
+}
+
+/* Progress bar */
+.progress-bar {
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-bright);
+  cursor: pointer;
+  width: 100%;
+}
+.progress-bar::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  cursor: pointer;
+}
+.progress-bar::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* Corner brackets on selected camera */
+.corner-bracket::before,
+.corner-bracket::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+}
+.corner-bracket::before {
+  top: 0; left: 0;
+  border-top: 2px solid var(--accent-cyan);
+  border-left: 2px solid var(--accent-cyan);
+}
+.corner-bracket::after {
+  bottom: 0; right: 0;
+  border-bottom: 2px solid var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+}
